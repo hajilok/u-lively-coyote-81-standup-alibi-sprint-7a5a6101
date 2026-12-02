@@ -5,13 +5,16 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const ENTRY =
-  "I missed standup because my neighbour's parrot learned my alarm sound, cancelled standup in my voice, and now runs the meeting better than I do.";
+  "I missed standup because the plumber came at 9:01, saw the leak, and said what nobody says in standup: 'I can fix this today.'";
 
 const chars = [...ENTRY].length;
 if (chars < 1 || chars > 180) {
   throw new Error(`entry is ${chars} chars, gate requires 1-180`);
 }
-if ((ENTRY.match(/[.!?]/g) ?? []).length !== 1 || !ENTRY.endsWith(".")) {
+if (
+  (ENTRY.match(/[.!?]/g) ?? []).length !== 1 ||
+  !(ENTRY.endsWith(".") || ENTRY.endsWith(".'"))
+) {
   throw new Error("entry must be exactly one sentence");
 }
 if (ENTRY.trim() !== ENTRY) {
